@@ -5,9 +5,9 @@ from pydantic import TypeAdapter
 from api_tests.models.pumps import AlertResponse
 
 
-@allure.title("Получение списка предупреждений помпы")
-def test_get_pump_alerts(pumps_client):
-    response = pumps_client.get_alerts("pump-1")
+@allure.title("Получение списка предупреждений тестовой помпы")
+def test_get_pump_alerts(pumps_client, test_pump_id):
+    response = pumps_client.get_alerts(test_pump_id)
 
     assert response.status_code == 200, (
         f"Ожидался код 200, получен {response.status_code}. "

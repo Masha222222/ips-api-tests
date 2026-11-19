@@ -1,10 +1,7 @@
-from datetime import datetime, timezone
 import allure
-from api_tests.models.pumps import (
-    PumpStateResponse,
-    ResetBlockResponse,
-    TelemetryRequest,
-)
+
+from api_tests.generators.telemetry import TelemetryGenerator
+from api_tests.models.pumps import PumpStateResponse, ResetBlockResponse
 
 
 @allure.title("Сброс отклонён, если причина блокировки сохраняется")
@@ -39,11 +36,8 @@ def test_reset_block_rejects_low_glucose(pumps_client, test_pump_id, pump_alerts
 
 @allure.title("Успешный сброс снимает требование ручного действия")
 def test_reset_block_clears_manual_action(pumps_client, test_pump_id, pump_alerts):
-    telemetry = TelemetryRequest(
-        glucose_value=6.0,
-        glucose_unit="mmol/L",
-        timestamp=datetime.now(timezone.utc),
-    )
+    telemetry = TelemetryGenerator().normal_glucose()
+    
     sent = pumps_client.send_telemetry(
         test_pump_id, telemetry.model_dump(mode="json")
     )
